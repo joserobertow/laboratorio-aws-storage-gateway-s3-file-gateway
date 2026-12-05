@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1360" height="760" viewBox="0 0 1360 760" role="img" aria-label="Arquitetura AWS Storage Gateway S3 File Gateway com NFS SMB e S3">
+  <defs>
+    <style>
+      .title{font:700 28px Arial,sans-serif;fill:#1f2937}
+      .sub{font:14px Arial,sans-serif;fill:#4b5563}
+      .label{font:700 14px Arial,sans-serif;fill:#1f2937}
+      .small{font:12px Arial,sans-serif;fill:#374151}
+      .tiny{font:11px Arial,sans-serif;fill:#4b5563}
+      .box{fill:#ffffff;stroke:#9ca3af;stroke-width:1.5;rx:10;ry:10}
+      .cloud{fill:#f8fafc;stroke:#64748b;stroke-width:2;rx:16;ry:16}
+      .onprem{fill:#fffaf0;stroke:#d97706;stroke-width:2;rx:16;ry:16}
+      .gw{fill:#ecfdf5;stroke:#10b981;stroke-width:2;rx:10;ry:10}
+      .s3{fill:#ecfeff;stroke:#06b6d4;stroke-width:2;rx:10;ry:10}
+      .linux{fill:#eff6ff;stroke:#3b82f6;stroke-width:2;rx:10;ry:10}
+      .win{fill:#f5f3ff;stroke:#8b5cf6;stroke-width:2;rx:10;ry:10}
+      .cw{fill:#fef2f2;stroke:#ef4444;stroke-width:2;rx:10;ry:10}
+      .a{stroke:#4b5563;stroke-width:2.2;fill:none;marker-end:url(#m))}
+      .ag{stroke:#059669;stroke-width:2.2;fill:none;marker-end:url(#mg))}
+      .ab{stroke:#2563eb;stroke-width:2.2;fill:none;marker-end:url(#mb))}
+      .ap{stroke:#7c3aed;stroke-width:2.2;fill:none;marker-end:url(#mp))}
+      .ar{stroke:#dc2626;stroke-width:1.8;stroke-dasharray:6 4;fill:none;marker-end:url(#mr))}
+      .note{fill:#fff;stroke:#d1d5db;stroke-width:1;rx:8;ry:8}
+    </style>
+    <marker id="m" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L9,3 L0,6 Z" fill="#4b5563"/></marker>
+    <marker id="mg" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L9,3 L0,6 Z" fill="#059669"/></marker>
+    <marker id="mb" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L9,3 L0,6 Z" fill="#2563eb"/></marker>
+    <marker id="mp" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L9,3 L0,6 Z" fill="#7c3aed"/></marker>
+    <marker id="mr" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L9,3 L0,6 Z" fill="#dc2626"/></marker>
+  </defs>
+  <rect width="1360" height="760" fill="#f8fafc"/>
+  <text x="680" y="42" text-anchor="middle" class="title">AWS Storage Gateway — S3 File Gateway (NFS/SMB → Amazon S3)</text>
+  <text x="680" y="68" text-anchor="middle" class="sub">Acesso a arquivos via NFS/SMB no ambiente local, com persistência como objetos no S3 e monitoramento no CloudWatch</text>
+
+  <!-- On-prem / simulated -->
+  <rect x="60" y="120" width="430" height="430" class="onprem"/>
+  <text x="90" y="150" class="label">Ambiente local (simulado)</text>
+  <text x="90" y="170" class="tiny">Hosts acessam o gateway por protocolos de arquivo</text>
+
+  <rect x="100" y="210" width="150" height="110" class="linux"/>
+  <text x="175" y="245" text-anchor="middle" class="label">Linux hosts</text>
+  <text x="175" y="268" text-anchor="middle" class="small">NFS client</text>
+  <text x="175" y="290" text-anchor="middle" class="tiny">mount / copy</text>
+
+  <rect x="300" y="210" width="150" height="110" class="win"/>
+  <text x="375" y="245" text-anchor="middle" class="label">Windows hosts</text>
+  <text x="375" y="268" text-anchor="middle" class="small">SMB client</text>
+  <text x="375" y="290" text-anchor="middle" class="tiny">net use / copy</text>
+
+  <rect x="150" y="390" width="250" height="120" class="gw"/>
+  <text x="275" y="424" text-anchor="middle" class="label">S3 File Gateway</text>
+  <text x="275" y="446" text-anchor="middle" class="small">Appliance (EC2) + cache</text>
+  <text x="275" y="468" text-anchor="middle" class="tiny">Shares: NFS (2049/111) / SMB (445)</text>
+  <text x="275" y="488" text-anchor="middle" class="tiny">HTTPS 443 para serviço AWS</text>
+
+  <!-- AWS Cloud -->
+  <rect x="620" y="120" width="660" height="430" class="cloud"/>
+  <text x="650" y="150" class="label">AWS Cloud</text>
+
+  <rect x="700" y="220" width="210" height="120" class="s3"/>
+  <text x="805" y="255" text-anchor="middle" class="label">Amazon S3</text>
+  <text x="805" y="278" text-anchor="middle" class="small">Bucket NFS</text>
+  <text x="805" y="300" text-anchor="middle" class="tiny">objetos (arquivos)</text>
+
+  <rect x="700" y="380" width="210" height="120" class="s3"/>
+  <text x="805" y="415" text-anchor="middle" class="label">Amazon S3</text>
+  <text x="805" y="438" text-anchor="middle" class="small">Bucket SMB</text>
+  <text x="805" y="460" text-anchor="middle" class="tiny">objetos (arquivos)</text>
+
+  <rect x="1000" y="290" width="220" height="120" class="cw"/>
+  <text x="1110" y="325" text-anchor="middle" class="label">Amazon CloudWatch</text>
+  <text x="1110" y="348" text-anchor="middle" class="small">Métricas do gateway</text>
+  <text x="1110" y="370" text-anchor="middle" class="tiny">Bytes up/down, CacheHit%</text>
+  <text x="1110" y="390" text-anchor="middle" class="tiny">CacheUsed/Dirty</text>
+
+  <rect x="1000" y="170" width="220" height="90" class="box"/>
+  <text x="1110" y="202" text-anchor="middle" class="label">IAM Role</text>
+  <text x="1110" y="224" text-anchor="middle" class="tiny">acesso do gateway aos buckets</text>
+  <text x="1110" y="242" text-anchor="middle" class="tiny">(menor privilégio)</text>
+
+  <!-- arrows -->
+  <path d="M175 320 L235 390" class="ab"/><text x="180" y="362" class="tiny" fill="#2563eb">NFS</text>
+  <path d="M375 320 L315 390" class="ap"/><text x="372" y="362" class="tiny" fill="#7c3aed">SMB</text>
+
+  <path d="M400 430 L700 285" class="ag"/><text x="545" y="338" text-anchor="middle" class="tiny" fill="#059669">objetos / metadados</text>
+  <path d="M400 470 L700 440" class="ag"/>
+
+  <path d="M910 300 L1000 330" class="ar"/>
+  <path d="M910 440 L1000 370" class="ar"/>
+  <path d="M1110 260 L1110 290" class="a"/>
+
+  <!-- notes -->
+  <rect x="60" y="590" width="1220" height="120" class="note"/>
+  <text x="90" y="620" class="label">Validação do laboratório</text>
+  <text x="90" y="644" class="small">• Copiar arquivos do host Linux para o mount NFS → objetos aparecem no bucket NFS. • Mapear SMB no Windows e copiar arquivos → objetos aparecem no bucket SMB.</text>
+  <text x="90" y="666" class="small">• Acessar o mesmo share a partir de outro host (outra rede) confirma compartilhamento centralizado. • Excluir arquivo no share reflete no S3.</text>
+  <text x="90" y="688" class="tiny">Segurança: restringir Security Groups às portas/origens necessárias (NFS 2049/111, SMB 445, 443 saída) e usar IAM Role de menor privilégio.</text>
+</svg>
